@@ -6,13 +6,13 @@ import NewsSection from "../components/NewsSection";
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden bg-brand-cream">
+    <section className="relative overflow-hidden bg-brand-cream flex-1 flex">
       <div
         className="absolute inset-0 bg-brand-green"
         style={{ clipPath: "polygon(0 0, 60% 0, 38% 100%, 0 100%)" }}
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-12 px-6 sm:px-10 py-16 lg:py-24 min-h-[620px]">
+      <div className="relative z-10 max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-8 px-6 sm:px-10 py-6 lg:py-10 w-full">
         {/* LEFT — copy */}
         <div className="flex-1 max-w-xl">
           <div className="flex items-center gap-2 mb-6">
@@ -53,10 +53,12 @@ function Hero() {
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-brand-cream flex flex-col">
-      <LiveScoreTicker />
-      <Navbar />
-      <Hero />
+    <div className="bg-brand-cream flex flex-col">
+      <div className="h-screen flex flex-col">
+        <LiveScoreTicker />
+        <Navbar />
+        <Hero />
+      </div>
       <SportsSection />
       <NewsSection />
     </div>
