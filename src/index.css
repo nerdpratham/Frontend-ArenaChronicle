@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-green: #4a5a38;
+  --color-brand-green-dark: #384529;
+  --color-brand-green-light: #6b7d52;
+  --color-brand-orange: #d97a3f;
+  --color-brand-orange-dark: #b8622e;
+  --color-brand-cream: #f7f4ee;
+  --color-brand-ink: #21261b;
+}
+
+@layer utilities {
+  .hex-clip {
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  }
+  .animate-fade-up {
+    opacity: 0;
+    animation: fadeUp 0.7s ease-out forwards;
+  }
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
