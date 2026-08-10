@@ -7,12 +7,7 @@ import NewsSection from "../components/NewsSection";
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden bg-brand-cream flex-1 flex">
-      <div
-        className="absolute inset-0 bg-brand-green"
-        style={{ clipPath: "polygon(66% 0%, 100% 0%, 100% 100%, 40% 100%)" }}
-      />
-
+    <section className="relative flex min-h-[calc(100vh-6.5rem)]">
       <div className="relative z-10 max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-8 px-6 sm:px-10 py-6 lg:py-10 w-full">
         {/* LEFT — copy */}
         <div className="flex-1 max-w-xl">
@@ -44,7 +39,7 @@ function Hero() {
         </div>
 
         {/* RIGHT — hex image over the green panel */}
-        <div className="flex-1 flex justify-center lg:justify-end lg:-translate-x-16">
+        <div className="flex-1 flex justify-center lg:justify-end lg:-translate-x-28 lg:-translate-y-16">
           <HexImage src="/Messi.png" alt="Star player" ringHoleClassName="bg-brand-green" />
         </div>
       </div>
@@ -55,12 +50,19 @@ function Hero() {
 export default function LandingPage() {
   return (
     <div className="bg-brand-cream flex flex-col">
-      <div className="h-screen flex flex-col">
-        <LiveScoreTicker />
-        <Navbar />
+      <LiveScoreTicker />
+      <Navbar />
+      <div
+        className="relative overflow-hidden bg-brand-cream"
+        style={{
+          backgroundImage: "url(/greenline.png)",
+          backgroundSize: "100% 100%",
+          backgroundRepeat: "no-repeat",
+        }}
+      >
         <Hero />
+        <SportsSection />
       </div>
-      <SportsSection />
       <NewsSection />
     </div>
   );
