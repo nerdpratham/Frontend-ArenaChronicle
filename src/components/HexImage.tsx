@@ -1,17 +1,17 @@
-const SIZE = 48; // hex circumradius
+const SIZE = 58; // hex circumradius
 const HEX_W = Math.sqrt(3) * SIZE;
 const HEX_H = SIZE * 2;
 const ROWS = 5;
 const COLS = 4;
 const INSET = 0.93; // shrinks each tile slightly to leave a thin grout line
 
-function HexRing({ size, className }: { size: number; className: string }) {
+function HexRing({ size, className, holeClassName }: { size: number; className: string; holeClassName: string }) {
   return (
     <div
       className={`hex-clip bg-brand-orange flex items-center justify-center ${className}`}
       style={{ width: size, height: size }}
     >
-      <div className="hex-clip bg-brand-cream" style={{ width: size - 6, height: size - 6 }} />
+      <div className={`hex-clip ${holeClassName}`} style={{ width: size - 6, height: size - 6 }} />
     </div>
   );
 }
@@ -21,7 +21,15 @@ interface Tile {
   cy: number;
 }
 
-export default function HexImage({ src, alt }: { src: string; alt: string }) {
+export default function HexImage({
+  src,
+  alt,
+  ringHoleClassName = "bg-brand-cream",
+}: {
+  src: string;
+  alt: string;
+  ringHoleClassName?: string;
+}) {
   const centers: Tile[] = [];
   for (let r = 0; r < ROWS; r++) {
     const offsetX = r % 2 === 1 ? HEX_W / 2 : 0;
@@ -53,10 +61,10 @@ export default function HexImage({ src, alt }: { src: string; alt: string }) {
       className="relative shrink-0 scale-[0.78] sm:scale-95 lg:scale-100 origin-top"
       style={{ width: mosaicW + 32, height: mosaicH + 32 }}
     >
-      <HexRing size={18} className="absolute -top-1 left-4" />
-      <HexRing size={12} className="absolute top-14 -left-2" />
-      <HexRing size={16} className="absolute -bottom-1 right-6" />
-      <HexRing size={10} className="absolute bottom-16 -right-2" />
+      <HexRing size={18} className="absolute -top-1 left-4" holeClassName={ringHoleClassName} />
+      <HexRing size={12} className="absolute top-14 -left-2" holeClassName={ringHoleClassName} />
+      <HexRing size={16} className="absolute -bottom-1 right-6" holeClassName={ringHoleClassName} />
+      <HexRing size={10} className="absolute bottom-16 -right-2" holeClassName={ringHoleClassName} />
 
       <div
         className="absolute"

@@ -132,13 +132,20 @@ export default function SportsSection() {
   const nodes = defaultRadialLayout(sports.map((s) => <SportNode key={s.data.sport} align={s.align} data={s.data} />));
 
   return (
-    <section className="bg-brand-cream py-20 px-6">
-      <div className="text-center mb-16">
+    <section className="relative overflow-hidden bg-brand-cream py-20 px-6">
+      <div
+        className="absolute inset-0 bg-brand-green"
+        style={{ clipPath: "polygon(40% 0%, 100% 0%, 100% 100%, 12% 100%)" }}
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto mb-16">
         <p className="text-brand-green font-semibold uppercase tracking-widest text-sm">We Cover</p>
         <h2 className="text-4xl sm:text-5xl font-black text-brand-ink mt-1">Every Sport:</h2>
       </div>
 
-      <RadialHexDiagram center={<CenterHex />} nodes={nodes} />
+      <div className="relative z-10">
+        <RadialHexDiagram center={<CenterHex />} nodes={nodes} />
+      </div>
     </section>
   );
 }
