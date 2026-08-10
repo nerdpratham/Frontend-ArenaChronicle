@@ -1,8 +1,8 @@
-const SIZE = 30; // hex circumradius
+const SIZE = 48; // hex circumradius
 const HEX_W = Math.sqrt(3) * SIZE;
 const HEX_H = SIZE * 2;
-const ROWS = 7;
-const COLS = 6;
+const ROWS = 5;
+const COLS = 4;
 const INSET = 0.93; // shrinks each tile slightly to leave a thin grout line
 
 function HexRing({ size, className }: { size: number; className: string }) {
@@ -83,17 +83,6 @@ export default function HexImage({ src, alt }: { src: string; alt: string }) {
             />
           );
         })}
-
-        {/* Diagonal green panel bleeding over the top-right corner, like the reference */}
-        <div
-          className="absolute top-0 right-0 z-10"
-          style={{
-            width: mosaicW * 0.55,
-            height: mosaicH * 0.4,
-            background: "var(--color-brand-green)",
-            clipPath: "polygon(38% 0%, 100% 0%, 100% 100%, 0% 60%)",
-          }}
-        />
       </div>
     </div>
   );
