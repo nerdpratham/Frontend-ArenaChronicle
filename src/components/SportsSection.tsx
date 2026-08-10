@@ -117,13 +117,23 @@ function SportNode({ align, data }: { align: "left" | "right"; data: Sport }) {
 
 function CenterHex() {
   return (
-    <div className="hex-clip w-44 h-52 bg-white border-[3px] border-brand-orange flex flex-col items-center justify-center shadow-xl text-center px-4">
-      <span className="text-[10px] font-bold text-brand-green uppercase tracking-widest">Zportex</span>
-      <span className="text-2xl font-black text-brand-orange leading-tight mt-1">
-        ALL
-        <br />
-        SPORTS
-      </span>
+    <div className="relative w-44 h-52">
+      {/* Extruded edge for depth */}
+      <div className="hex-clip absolute inset-0 bg-brand-orange-dark translate-x-2 translate-y-2" />
+      {/* Mid layer for a thicker, chunkier bevel */}
+      <div className="hex-clip absolute inset-0 bg-brand-orange/70 translate-x-1 translate-y-1" />
+
+      {/* Face */}
+      <div
+        className="hex-clip absolute inset-0 flex flex-col items-center justify-center text-center px-4 border-[3px] border-brand-orange"
+        style={{
+          background: "linear-gradient(155deg, #ffffff 0%, #f7f4ee 55%, #ece6d8 100%)",
+          filter: "drop-shadow(0 14px 18px rgba(33,38,27,0.35))",
+        }}
+      >
+        <span className="text-[10px] font-bold text-brand-green uppercase tracking-widest">Arena Chronicle</span>
+        <span className="text-2xl font-black text-brand-orange leading-tight mt-1">LIVE</span>
+      </div>
     </div>
   );
 }

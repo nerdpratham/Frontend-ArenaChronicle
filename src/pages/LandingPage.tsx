@@ -7,7 +7,7 @@ import NewsSection from "../components/NewsSection";
 
 function Hero() {
   return (
-    <section className="relative flex min-h-[calc(100vh-6.5rem)]">
+    <section className="relative flex min-h-[calc(100vh-4rem-380px)]">
       <div className="relative z-10 max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-8 px-6 sm:px-10 py-6 lg:py-10 w-full">
         {/* LEFT — copy */}
         <div className="flex-1 max-w-xl">
