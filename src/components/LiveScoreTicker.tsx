@@ -31,23 +31,29 @@ function MatchScore({ match }: { match: typeof matches[0] }) {
   );
 }
 
-export default function LiveScoreTicker() {
+export default function LiveScoreTicker({ open }: { open: boolean }) {
   return (
-    <div className="bg-brand-green-dark border-b border-white/10 flex items-center h-10 overflow-hidden">
-      <div className="flex items-center gap-1 px-3 shrink-0 border-r border-white/10 h-full bg-brand-ink">
-        <span className="w-2 h-2 rounded-full bg-brand-orange animate-pulse"></span>
-        <span className="text-xs font-bold text-white uppercase tracking-wider">Live Score</span>
-        <div className="ml-2 flex items-center gap-1 text-xs text-white bg-brand-green px-2 py-0.5 rounded">
-          <span>EPL</span>
-          <span>▾</span>
+    <div
+      className={`bg-brand-green-dark flex items-center overflow-hidden transition-[max-height] duration-300 ease-in-out ${
+        open ? "max-h-10 border-b border-white/10" : "max-h-0"
+      }`}
+    >
+      <div className="flex items-center h-10 w-full">
+        <div className="flex items-center gap-1 px-3 shrink-0 border-r border-white/10 h-full bg-brand-ink">
+          <span className="w-2 h-2 rounded-full bg-brand-orange animate-pulse"></span>
+          <span className="text-xs font-bold text-white uppercase tracking-wider">Live Score</span>
+          <div className="ml-2 flex items-center gap-1 text-xs text-white bg-brand-green px-2 py-0.5 rounded">
+            <span>EPL</span>
+            <span>▾</span>
+          </div>
         </div>
+        <div className="flex items-center h-full overflow-x-auto scrollbar-none">
+          {matches.map((m, i) => (
+            <MatchScore key={i} match={m} />
+          ))}
+        </div>
+        <button className="ml-auto px-3 text-white/50 hover:text-white shrink-0">›</button>
       </div>
-      <div className="flex items-center h-full overflow-x-auto scrollbar-none">
-        {matches.map((m, i) => (
-          <MatchScore key={i} match={m} />
-        ))}
-      </div>
-      <button className="ml-auto px-3 text-white/50 hover:text-white shrink-0">›</button>
     </div>
   );
 }

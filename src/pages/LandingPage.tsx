@@ -1,4 +1,4 @@
-
+import { useState } from "react";
 import LiveScoreTicker from "../components/LiveScoreTicker";
 import Navbar from "../components/Navbar";
 import HexImage from "../components/HexImage";
@@ -48,10 +48,12 @@ function Hero() {
 }
 
 export default function LandingPage() {
+  const [tickerOpen, setTickerOpen] = useState(false);
+
   return (
     <div className="bg-brand-cream flex flex-col">
-      <LiveScoreTicker />
-      <Navbar />
+      <LiveScoreTicker open={tickerOpen} />
+      <Navbar tickerOpen={tickerOpen} onToggleTicker={() => setTickerOpen((v) => !v)} />
       <div
         className="relative overflow-hidden bg-brand-cream"
         style={{

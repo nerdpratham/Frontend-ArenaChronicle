@@ -14,7 +14,12 @@ function SocialIcon({ children, label }: { children: ReactNode; label: string })
   );
 }
 
-export default function Navbar() {
+interface NavbarProps {
+  tickerOpen: boolean;
+  onToggleTicker: () => void;
+}
+
+export default function Navbar({ tickerOpen, onToggleTicker }: NavbarProps) {
   return (
     <nav className="bg-brand-cream border-b border-brand-ink/10 flex items-center px-8 h-16 gap-8">
       {/* Logo */}
@@ -23,7 +28,9 @@ export default function Navbar() {
           <polygon points="14,2 26,8 26,20 14,26 2,20 2,8" fill="var(--color-brand-green)" />
           <path d="M10 10 L14 7 L18 10 L16 16 H12 Z" fill="var(--color-brand-cream)" />
         </svg>
-        <span className="text-brand-ink font-extrabold text-lg tracking-widest uppercase">Zportex</span>
+        <span className="text-brand-ink font-extrabold text-base tracking-wide uppercase whitespace-nowrap">
+          Arena Chronicle
+        </span>
       </div>
 
       {/* Nav Links */}
@@ -37,9 +44,14 @@ export default function Navbar() {
             {link}
           </a>
         ))}
-        <div className="flex items-center gap-1 text-sm font-semibold text-brand-ink/70 hover:text-brand-orange uppercase tracking-wide cursor-pointer transition-colors">
-          Leagues <span className="text-xs">▾</span>
-        </div>
+        <button
+          type="button"
+          onClick={onToggleTicker}
+          aria-expanded={tickerOpen}
+          className="flex items-center gap-1 text-sm font-semibold text-brand-ink/70 hover:text-brand-orange uppercase tracking-wide cursor-pointer transition-colors"
+        >
+          Leagues <span className={`text-xs transition-transform ${tickerOpen ? "rotate-180" : ""}`}>▾</span>
+        </button>
       </div>
 
       {/* Right social icons */}
