@@ -1,9 +1,29 @@
+import { useLayoutEffect, useState } from "react";
+
 const SIZE = 58; // hex circumradius
 const HEX_W = Math.sqrt(3) * SIZE;
 const HEX_H = SIZE * 2;
 const ROWS = 5;
 const COLS = 4;
 const INSET = 0.93; // shrinks each tile slightly to leave a thin grout line
+
+function useBreakpointScale() {
+  const [scale, setScale] = useState(1);
+
+  useLayoutEffect(() => {
+    const compute = () => {
+      const w = window.innerWidth;
+      if (w < 640) setScale(0.6);
+      else if (w < 1024) setScale(0.85);
+      else setScale(1);
+    };
+    compute();
+    window.addEventListener("resize", compute);
+    return () => window.removeEventListener("resize", compute);
+  }, []);
+
+  return scale;
+}
 
 function HexRing({ size, className, holeClassName }: { size: number; className: string; holeClassName: string }) {
   return (
@@ -30,6 +50,8 @@ export default function HexImage({
   alt: string;
   ringHoleClassName?: string;
 }) {
+  const scale = useBreakpointScale();
+
   const centers: Tile[] = [];
   for (let r = 0; r < ROWS; r++) {
     const offsetX = r % 2 === 1 ? HEX_W / 2 : 0;
@@ -55,42 +77,48 @@ export default function HexImage({
 
   const tileW = HEX_W * INSET;
   const tileH = HEX_H * INSET;
+  const boxW = mosaicW + 32;
+  const boxH = mosaicH + 32;
 
   return (
-    <div
-      className="relative shrink-0 scale-[0.78] sm:scale-95 lg:scale-100 origin-top"
-      style={{ width: mosaicW + 32, height: mosaicH + 32 }}
-    >
-      <HexRing size={18} className="absolute -top-1 left-4" holeClassName={ringHoleClassName} />
-      <HexRing size={12} className="absolute top-14 -left-2" holeClassName={ringHoleClassName} />
-      <HexRing size={16} className="absolute -bottom-1 right-6" holeClassName={ringHoleClassName} />
-      <HexRing size={10} className="absolute bottom-16 -right-2" holeClassName={ringHoleClassName} />
-
+    // Outer box reserves the actual (post-scale) footprint in layout, so this never
+    // overflows its flex/grid parent — transform alone wouldn't shrink the layout size.
+    <div className="relative shrink-0" style={{ width: boxW * scale, height: boxH * scale }}>
       <div
-        className="absolute"
-        style={{ left: 16, top: 16, width: mosaicW, height: mosaicH }}
-        role="img"
-        aria-label={alt}
+        className="absolute top-0 left-0 origin-top-left"
+        style={{ width: boxW, height: boxH, transform: `scale(${scale})` }}
       >
-        {tiles.map((t, i) => {
-          const left = t.cx - tileW / 2;
-          const top = t.cy - tileH / 2;
-          return (
-            <div
-              key={i}
-              className="hex-clip absolute shadow-[0_1px_3px_rgba(0,0,0,0.35)]"
-              style={{
-                left,
-                top,
-                width: tileW,
-                height: tileH,
-                backgroundImage: `url(${src})`,
-                backgroundSize: `${mosaicW}px ${mosaicH}px`,
-                backgroundPosition: `${-left}px ${-top}px`,
-              }}
-            />
-          );
-        })}
+        <HexRing size={18} className="absolute -top-1 left-4" holeClassName={ringHoleClassName} />
+        <HexRing size={12} className="absolute top-14 -left-2" holeClassName={ringHoleClassName} />
+        <HexRing size={16} className="absolute -bottom-1 right-6" holeClassName={ringHoleClassName} />
+        <HexRing size={10} className="absolute bottom-16 -right-2" holeClassName={ringHoleClassName} />
+
+        <div
+          className="absolute"
+          style={{ left: 16, top: 16, width: mosaicW, height: mosaicH }}
+          role="img"
+          aria-label={alt}
+        >
+          {tiles.map((t, i) => {
+            const left = t.cx - tileW / 2;
+            const top = t.cy - tileH / 2;
+            return (
+              <div
+                key={i}
+                className="hex-clip absolute shadow-[0_1px_3px_rgba(0,0,0,0.35)]"
+                style={{
+                  left,
+                  top,
+                  width: tileW,
+                  height: tileH,
+                  backgroundImage: `url(${src})`,
+                  backgroundSize: `${mosaicW}px ${mosaicH}px`,
+                  backgroundPosition: `${-left}px ${-top}px`,
+                }}
+              />
+            );
+          })}
+        </div>
       </div>
     </div>
   );
