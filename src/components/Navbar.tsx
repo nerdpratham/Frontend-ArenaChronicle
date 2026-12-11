@@ -39,6 +39,17 @@ function SocialIcons() {
   );
 }
 
+function SignInLink() {
+  return (
+    <a
+      href="/login"
+      className="inline-flex w-fit items-center rounded-lg bg-brand-green px-4 py-2 text-xs font-bold uppercase tracking-wide text-white transition-colors hover:bg-brand-green-dark"
+    >
+      Sign in
+    </a>
+  );
+}
+
 interface NavbarProps {
   tickerOpen: boolean;
   onToggleTicker: () => void;
@@ -85,6 +96,7 @@ export default function Navbar({ tickerOpen, onToggleTicker }: NavbarProps) {
         {/* Social icons — desktop */}
         <div className="hidden lg:flex items-center gap-3 shrink-0">
           <SocialIcons />
+          <SignInLink />
         </div>
 
         {/* Hamburger — mobile/tablet */}
@@ -103,6 +115,7 @@ export default function Navbar({ tickerOpen, onToggleTicker }: NavbarProps) {
 
       {/* Mobile menu panel */}
       <div
+        inert={!mobileOpen}
         className={`lg:hidden overflow-hidden transition-[max-height] duration-300 ease-in-out bg-brand-cream border-t border-brand-ink/10 ${
           mobileOpen ? "max-h-96" : "max-h-0"
         }`}
@@ -127,6 +140,7 @@ export default function Navbar({ tickerOpen, onToggleTicker }: NavbarProps) {
           </button>
           <div className="flex items-center gap-3 pt-2">
             <SocialIcons />
+            <SignInLink />
           </div>
         </div>
       </div>
