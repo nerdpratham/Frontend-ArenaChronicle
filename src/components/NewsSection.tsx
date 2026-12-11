@@ -37,13 +37,13 @@ export default function NewsSection() {
   return (
     <section id="news" className="arena-news" aria-labelledby="news-heading">
       <div className="arena-shell">
-        <div className="arena-section-heading">
+        <div className="arena-section-heading" data-reveal>
           <p className="arena-eyebrow">Story previews</p>
           <h2 id="news-heading">Sports news &amp; analysis.</h2>
         </div>
         <div className="arena-news-grid">
           {stories.map((story, index) => (
-            <NewsCard key={story.title} {...story} featured={index === 0} />
+            <NewsCard key={story.title} {...story} featured={index === 0} index={index} />
           ))}
         </div>
       </div>

@@ -53,8 +53,15 @@ const sports = [
 ];
 
 export default function SportsSection() {
-  const nodes = defaultRadialLayout(sports.map(({ id, name, emoji, description, a, b }) => (
-    <article id={id} key={id} className="arena-sport-card">
+  const nodes = defaultRadialLayout(sports.map(({ id, name, emoji, description, a, b }, index) => (
+    <article
+      id={id}
+      key={id}
+      className="arena-sport-card"
+      data-reveal
+      data-spot
+      style={{ "--i": index } as React.CSSProperties}
+    >
       <div className="arena-sport-title">
         <span className="hex-clip" aria-hidden="true">{emoji}</span>
         <h3>{name}</h3>
@@ -77,7 +84,8 @@ export default function SportsSection() {
       </nav>
       <section id="sports" className="arena-sports" aria-labelledby="sports-heading">
         <div className="arena-shell">
-          <div className="arena-section-heading">
+          <div className="arena-section-heading" data-reveal>
+            <p className="arena-eyebrow arena-eyebrow-light">Six arenas, one chronicle</p>
             <h2 id="sports-heading">Explore by sport.</h2>
           </div>
           <RadialHexDiagram

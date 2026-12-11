@@ -3,10 +3,16 @@ import Navbar from "../components/Navbar";
 import HexImage from "../components/HexImage";
 import SportsSection from "../components/SportsSection";
 import NewsSection from "../components/NewsSection";
+import useImmersive from "../lib/useImmersive";
 
 function Hero() {
   return (
     <section className="arena-hero" aria-labelledby="hero-heading">
+      <div className="arena-embers" aria-hidden="true">
+        {Array.from({ length: 14 }, (_, i) => (
+          <span key={i} style={{ "--i": i } as React.CSSProperties} />
+        ))}
+      </div>
       <div className="arena-shell arena-hero-layout">
         <div className="arena-hero-copy">
           <p className="arena-eyebrow">Sports news &amp; match coverage</p>
@@ -38,14 +44,38 @@ function Hero() {
   );
 }
 
+const marqueeItems = ["Football", "Cricket", "Formula 1", "Tennis", "Basketball", "UFC"];
+
+function Marquee() {
+  const run = (hidden: boolean) => (
+    <ul className="arena-marquee-run" aria-hidden={hidden || undefined}>
+      {marqueeItems.map((item) => (
+        <li key={item}>{item}<i className="hex-clip" aria-hidden="true" /></li>
+      ))}
+    </ul>
+  );
+  return (
+    <div className="arena-marquee" role="presentation">
+      <div className="arena-marquee-track">
+        {run(false)}
+        {run(true)}
+        {run(true)}
+      </div>
+    </div>
+  );
+}
+
 export default function LandingPage() {
+  useImmersive();
   return (
     <div className="arena-landing">
+      <div className="arena-progress" aria-hidden="true" />
       <a className="arena-skip-link" href="#main-content">Skip to content</a>
       <Navbar />
       <main id="main-content" tabIndex={-1}>
         <LiveScoreTicker />
         <Hero />
+        <Marquee />
         <SportsSection />
         <NewsSection />
       </main>
