@@ -1,5 +1,9 @@
 # React + TypeScript + Vite
 
+The Arena Chronicle production build (`npm run build`) prerenders the landing page into
+`dist/index.html`. Serve `dist/` as the site root. Set `SITE_URL` to the public site's origin
+before building to include its canonical URL and social preview image metadata.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

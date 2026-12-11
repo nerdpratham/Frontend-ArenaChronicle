@@ -1,10 +1,21 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
+import './styles/landing.css'
 import App from './App.tsx'
 
-createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root')!
+const isLogin = /^\/login(?:\/|\.html)?$/.test(window.location.pathname)
+const app = (
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <App isLogin={isLogin} />
+  </StrictMode>
 )
+
+if (isLogin) document.title = 'Sign in | Arena Chronicle'
+
+if (!isLogin && root.hasChildNodes()) {
+  hydrateRoot(root, app)
+} else {
+  createRoot(root).render(app)
+}

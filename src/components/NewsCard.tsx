@@ -1,13 +1,16 @@
 interface NewsCardProps {
+  category: string;
   title: string;
   excerpt: string;
+  featured: boolean;
 }
 
-export default function NewsCard({ title, excerpt }: NewsCardProps) {
+export default function NewsCard({ category, title, excerpt, featured }: NewsCardProps) {
   return (
-    <div className="bg-white rounded-xl shadow-md p-4 border border-brand-ink/5">
-      <h4 className="text-sm font-extrabold text-brand-ink leading-snug mb-1.5">{title}</h4>
-      <p className="text-xs text-brand-ink/60 leading-relaxed">{excerpt}</p>
-    </div>
+    <article className="arena-news-card" data-featured={featured}>
+      <span className="arena-story-category">{category}</span>
+      <h3>{title}</h3>
+      <p>{excerpt}</p>
+    </article>
   );
 }

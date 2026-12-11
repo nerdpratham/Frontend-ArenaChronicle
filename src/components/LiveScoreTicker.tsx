@@ -1,59 +1,44 @@
+import { useRef } from "react";
+
 const matches = [
-  { league: "EPL", home: "Arsenal", homeScore: 1, away: "Chelsea", awayScore: 4, time: "55'" },
-  { league: "EPL", home: "Fullham", homeScore: 0, away: "Man United", awayScore: 2, time: "15'" },
-  { league: "EPL", home: "Liverpool", homeScore: 4, away: "Tottenham", awayScore: 2, time: "15'" },
-  { league: "EPL", home: "Reading", homeScore: 1, away: "Newcastle", awayScore: 2, time: "15'" },
-  { league: "EPL", home: "Wolves", homeScore: 2, away: "Aston Villa", awayScore: 4, time: "15'" },
-  { league: "EPL", home: "Man City", homeScore: 3, away: "Sunderland", awayScore: 1, time: "15'" },
-  { league: "EPL", home: "Burnley", homeScore: 2, away: "Everton", awayScore: 1, time: "15'" },
+  { home: "Arsenal", homeScore: 1, away: "Chelsea", awayScore: 4, minute: 55 },
+  { home: "Fulham", homeScore: 0, away: "Man United", awayScore: 2, minute: 15 },
+  { home: "Liverpool", homeScore: 4, away: "Tottenham", awayScore: 2, minute: 15 },
+  { home: "Reading", homeScore: 1, away: "Newcastle", awayScore: 2, minute: 15 },
+  { home: "Wolves", homeScore: 2, away: "Aston Villa", awayScore: 4, minute: 15 },
+  { home: "Man City", homeScore: 3, away: "Sunderland", awayScore: 1, minute: 15 },
+  { home: "Burnley", homeScore: 2, away: "Everton", awayScore: 1, minute: 15 },
 ];
 
-function MatchScore({ match }: { match: typeof matches[0] }) {
-  return (
-    <div className="flex items-center gap-2 px-4 border-r border-white/10 shrink-0">
-      <span className="text-xs text-white/50 font-semibold uppercase">{match.league}</span>
-      <div className="flex flex-col text-xs text-white leading-tight">
-        <span className="flex items-center gap-1">
-          <span className="w-1.5 h-1.5 rounded-full bg-brand-orange inline-block"></span>
-          {match.home}
-        </span>
-        <span className="flex items-center gap-1">
-          <span className="w-1.5 h-1.5 rounded-full bg-white/60 inline-block"></span>
-          {match.away}
-        </span>
-      </div>
-      <div className="flex flex-col text-xs font-bold text-white leading-tight text-right">
-        <span>{match.homeScore}</span>
-        <span>{match.awayScore}</span>
-      </div>
-      <span className="text-xs text-white/50 ml-1">{match.time}</span>
-    </div>
-  );
-}
+export default function LiveScoreTicker() {
+  const scoreList = useRef<HTMLUListElement>(null);
 
-export default function LiveScoreTicker({ open }: { open: boolean }) {
+  function scrollScores(direction: -1 | 1) {
+    const list = scoreList.current;
+    if (list) list.scrollBy({ left: direction * list.clientWidth });
+  }
+
   return (
-    <div
-      className={`bg-brand-green-dark flex items-center overflow-hidden transition-[max-height] duration-300 ease-in-out ${
-        open ? "max-h-10 border-b border-white/10" : "max-h-0"
-      }`}
-    >
-      <div className="flex items-center h-10 w-full">
-        <div className="flex items-center gap-1 px-3 shrink-0 border-r border-white/10 h-full bg-brand-ink">
-          <span className="w-2 h-2 rounded-full bg-brand-orange animate-pulse"></span>
-          <span className="text-xs font-bold text-white uppercase tracking-wider">Live Score</span>
-          <div className="ml-2 flex items-center gap-1 text-xs text-white bg-brand-green px-2 py-0.5 rounded">
-            <span>EPL</span>
-            <span>▾</span>
-          </div>
+    <section id="scores" className="arena-scores" aria-labelledby="score-heading">
+      <div className="arena-shell arena-score-layout">
+        <div className="arena-score-label">
+          <h2 id="score-heading"><span aria-hidden="true" />Scoreboard</h2>
+          <p>Premier League · Sample scores</p>
         </div>
-        <div className="flex items-center h-full overflow-x-auto scrollbar-none">
-          {matches.map((m, i) => (
-            <MatchScore key={i} match={m} />
+        <ul id="score-list" className="arena-score-list" ref={scoreList} tabIndex={0} aria-label="Sample match scores">
+          {matches.map(({ home, homeScore, away, awayScore, minute }) => (
+            <li key={home} className="arena-score-match">
+              <span>{home}</span><strong>{homeScore}</strong>
+              <span>{away}</span><strong>{awayScore}</strong>
+              <span className="arena-score-minute" aria-label={`Minute ${minute}`}>{minute}′</span>
+            </li>
           ))}
+        </ul>
+        <div className="arena-score-controls">
+          <button type="button" onClick={() => scrollScores(-1)} aria-controls="score-list" aria-label="Previous scores">‹</button>
+          <button type="button" onClick={() => scrollScores(1)} aria-controls="score-list" aria-label="More scores">›</button>
         </div>
-        <button className="ml-auto px-3 text-white/50 hover:text-white shrink-0">›</button>
       </div>
-    </div>
+    </section>
   );
 }
